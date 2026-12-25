@@ -249,18 +249,21 @@ const bgm = document.getElementById("bgm");
 const santa = document.querySelector(".santa-claus");
 
 document.addEventListener("DOMContentLoaded", () => {
-    bgm.currentTime = 55;
+    if (bgm) {
+        bgm.currentTime = 55;
 
-    const attempt = bgm.play();
+        const attempt = bgm.play();
 
-    if (attempt !== undefined) {
-        attempt.catch(() => {
-            console.log("Autoplay bị chặn trên mobile.");
-        });
+        if (attempt !== undefined) {
+            attempt.catch(() => {
+                console.log("Autoplay bị chặn trên mobile.");
+            });
+        }
     }
 });
 
 function enableMusicOnTouch() {
+    if (!bgm) return;
     bgm.currentTime = 55;
     bgm.play();
 
@@ -271,7 +274,9 @@ function enableMusicOnTouch() {
 document.addEventListener("touchstart", enableMusicOnTouch);
 document.addEventListener("click", enableMusicOnTouch);
 
-santa.addEventListener("click", () => {
-    bgm.currentTime = 55;
-    bgm.play();
-});
+if (santa && bgm) {
+    santa.addEventListener("click", () => {
+        bgm.currentTime = 55;
+        bgm.play();
+    });
+}
