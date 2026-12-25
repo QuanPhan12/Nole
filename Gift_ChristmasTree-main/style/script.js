@@ -1,10 +1,9 @@
 const messages = [
     "Merry Christmas",
-    "happy birthday",
     "Have a Magical Christmas",
     "giáng sinh an lành",
-    "Chúc em yêu sinh nhật vui vẻ",
-    "Chúc em có một ngày lễ thật trọn vẹn"
+    "Chúc bạn có một ngày lễ vui vẻ",
+
 ];
 
 let msgIndex = 0;
